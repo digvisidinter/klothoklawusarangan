@@ -1,0 +1,386 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Coffee, 
+  MapPin, 
+  Clock, 
+  Instagram, 
+  Phone, 
+  Camera, 
+  Bus, 
+  ChefHat, 
+  ShoppingBag,
+  Menu as MenuIcon,
+  X,
+  ChevronRight,
+  Ticket,
+  UtensilsCrossed,
+  Info,
+  Download
+} from 'lucide-react';
+
+const App = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+    setIsMenuOpen(false);
+  };
+
+  const menuImageUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEhljkxEGYQSQpsS3fvd4amwzVMVYV05AsoVI08ort1UJ6y8cAQFQVGTxaAHvy4ENCMtwJ2vkwy1FPVKb0RwcV6H0RIoOGOAA0dXkuxGp_yzm3nRCVoqROUKPZeBjg6zgQVnLxCamxD3EhFJ5xoHpX5g1Bihb4iav_eFL3mXEnoo1tViBFf7DrLnt2EcO3o5";
+
+  return (
+    <div className="min-h-screen bg-orange-50 font-sans text-gray-900 overflow-x-hidden">
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-500 ${isScrolled || isMenuOpen ? 'bg-white/95 backdrop-blur-md shadow-md py-3' : 'bg-transparent py-5'}`}>
+        <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+            <div className="bg-amber-800 p-1.5 rounded-lg shadow-lg">
+              <Coffee className="text-white w-5 h-5 md:w-6 md:h-6" />
+            </div>
+            <span className={`text-lg md:text-xl font-bold tracking-tight ${(isScrolled || isMenuOpen) ? 'text-amber-900' : 'text-white drop-shadow-md'}`}>
+              Klothok Lawu
+            </span>
+          </div>
+
+          <div className={`hidden md:flex gap-8 ${isScrolled ? 'text-gray-700' : 'text-white'}`}>
+            <button onClick={() => scrollToSection('liburan')} className="hover:text-amber-500 font-medium transition-colors">Liburan</button>
+            <button onClick={() => scrollToSection('tentang')} className="hover:text-amber-500 font-medium transition-colors">Keunikan</button>
+            <button onClick={() => scrollToSection('harga')} className="hover:text-amber-500 font-medium transition-colors">Harga</button>
+            <button onClick={() => scrollToSection('kontak')} className="hover:text-amber-500 font-medium transition-colors">Lokasi</button>
+          </div>
+
+          <button className="md:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X className="text-amber-900" /> : <MenuIcon className={isScrolled ? 'text-gray-800' : 'text-white'} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu Overlay */}
+        <div className={`md:hidden fixed inset-0 bg-white z-40 transition-transform duration-300 transform ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`} style={{ top: '64px' }}>
+          <div className="flex flex-col items-center gap-8 pt-12">
+            <button onClick={() => scrollToSection('liburan')} className="text-2xl font-bold text-amber-900">Agenda Liburan</button>
+            <button onClick={() => scrollToSection('tentang')} className="text-2xl font-bold text-amber-900">Tentang Kami</button>
+            <button onClick={() => scrollToSection('harga')} className="text-2xl font-bold text-amber-900">Daftar Harga</button>
+            <button onClick={() => scrollToSection('kontak')} className="text-2xl font-bold text-amber-900">Kontak & Lokasi</button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center transition-transform duration-[20000ms] scale-110"
+          style={{ 
+            backgroundImage: 'url("https://magetankita.com/wp-content/uploads/2025/11/250824_klothok1-1024x576.jpg")',
+          }}
+        >
+          <div className="absolute inset-0 bg-black/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-orange-50 via-transparent to-transparent"></div>
+        </div>
+
+        <div className="container mx-auto px-4 md:px-6 relative z-10 text-center text-white pt-20">
+          <div className="inline-block bg-amber-600/30 backdrop-blur-md border border-amber-400/50 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold tracking-widest uppercase mb-6 animate-pulse text-amber-100">
+            Destinasi Kuliner Terbaru di Magetan
+          </div>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold mb-6 leading-tight drop-shadow-2xl">
+            Lengkapi Liburanmu di <br />
+            <span className="text-amber-400 italic font-serif">Klothok Lawu Sarangan</span>
+          </h1>
+          <p className="text-lg md:text-2xl max-w-3xl mx-auto mb-10 text-gray-100 font-medium italic drop-shadow-md">
+            "Udara dingin, pemandangan telaga, dan panorama Gunung Lawu. Saat lapar datang, kami siap menyambutmu."
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a 
+              href="https://wa.me/6285168690001" 
+              className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl transition-all flex items-center justify-center gap-2 transform hover:scale-105 active:scale-95"
+            >
+              <Phone size={20} />
+              Reservasi via WA
+            </a>
+            <button 
+              onClick={() => scrollToSection('liburan')}
+              className="w-full sm:w-auto bg-white/10 backdrop-blur-md border border-white/40 hover:bg-white/20 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105"
+            >
+              Info Tiket & Lokasi
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Liburan Section - Educational Content */}
+      <section id="liburan" className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-amber-50 border-2 border-amber-200 rounded-[2.5rem] p-8 md:p-12 shadow-inner relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-10">
+                <Ticket size={120} className="text-amber-800 rotate-12" />
+              </div>
+              
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 text-amber-800 mb-6">
+                  <Info size={32} />
+                  <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Penting Untuk Wisatawan</h2>
+                </div>
+                
+                <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8">
+                  Musim libur akhir tahun sudah dekat! Jika belum punya agenda, **Sarangan Magetan** adalah pilihan terbaik. 
+                  Karena Klothok Lawu berlokasi tepat di kawasan wisata utama, pastikan Anda:
+                </p>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 transition-transform hover:scale-105">
+                    <div className="bg-amber-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                      <Ticket className="text-amber-800" />
+                    </div>
+                    <h4 className="font-bold text-amber-900 mb-2 uppercase text-sm tracking-wider">1. Tiket Masuk</h4>
+                    <p className="text-sm text-gray-600 font-medium">Selesaikan pembayaran tiket masuk di Gerbang Utama Telaga Sarangan terlebih dahulu untuk bisa masuk ke area kami.</p>
+                  </div>
+                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 transition-transform hover:scale-105">
+                    <div className="bg-amber-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                      <UtensilsCrossed className="text-amber-800" />
+                    </div>
+                    <h4 className="font-bold text-amber-900 mb-2 uppercase text-sm tracking-wider">2. Mampir Klothok</h4>
+                    <p className="text-sm text-gray-600 font-medium">Setelah puas menikmati keindahan Telaga, silakan mampir kulineran syahdu di Klothok Lawu Sarangan.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Visual & Uniqueness Section */}
+      <section id="tentang" className="py-20 overflow-hidden bg-white">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row gap-16 items-center">
+            <div className="lg:w-1/2 space-y-8">
+              <div className="inline-block bg-orange-100 text-amber-800 px-4 py-1 rounded-full text-sm font-black uppercase tracking-widest">
+                Mengapa Harus Ke Sini?
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black text-amber-900 leading-tight">
+                Kuliner Unik & <br /> Pemandangan "Alamak Cantiknya!"
+              </h2>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Klothok Lawu Sarangan menjadi salah satu tempat kuliner yang paling unik dan keren di Magetan. Makan di sini memberikan pengalaman ganda: rasa tradisional yang otentik dan keindahan panorama Gunung Lawu dari kejauhan.
+              </p>
+              
+              <div className="bg-orange-50 p-6 rounded-3xl shadow-xl border-l-8 border-amber-600 relative overflow-hidden">
+                <p className="italic text-gray-700 font-bold relative z-10 leading-relaxed">
+                  "Terutama di kala senja, pemandangannya alamak cantiknya! Cocok banget buat kamu yang hobi ngonten atau sekadar cari ketenangan."
+                </p>
+                <Camera className="absolute -right-4 -bottom-4 text-amber-200/50 w-24 h-24 rotate-12" />
+              </div>
+
+              <div className="flex flex-wrap gap-4 pt-4">
+                <div className="flex items-center gap-2 bg-orange-50 px-5 py-3 rounded-full border border-orange-200 shadow-sm">
+                  <Clock size={18} className="text-amber-700" />
+                  <span className="text-sm font-bold text-gray-700 italic">Buka 09.00 - 21.00 WIB</span>
+                </div>
+                <div className="flex items-center gap-2 bg-orange-50 px-5 py-3 rounded-full border border-orange-200 shadow-sm">
+                  <Bus size={18} className="text-amber-700" />
+                  <span className="text-sm font-bold text-gray-700 uppercase tracking-tighter">Parkir Luas & Bus Friendly</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="lg:w-1/2 relative">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-4 pt-12">
+                  <img 
+                    src="https://magetankita.com/wp-content/uploads/2025/11/250824_klothok2-1024x576.jpg" 
+                    alt="Proses Masak Tradisional" 
+                    className="rounded-[2.5rem] shadow-lg hover:scale-[1.03] transition-transform duration-500 w-full object-cover aspect-video sm:aspect-square lg:aspect-video"
+                  />
+                  <div className="bg-amber-800 text-white p-6 rounded-[2rem] shadow-xl">
+                    <ChefHat size={32} className="mb-3 text-amber-400" />
+                    <h4 className="font-bold uppercase text-xs tracking-widest mb-1">Dapur Tradisional</h4>
+                    <p className="text-[10px] opacity-80 leading-relaxed font-medium">Dimasak langsung dengan cara tradisional untuk menjaga cita rasa asli leluhur.</p>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="bg-amber-100 p-6 rounded-[2rem] h-40 flex items-center justify-center text-center shadow-inner border border-amber-200">
+                    <p className="font-black text-amber-900 leading-tight text-xl italic uppercase">Makan Kenyang, <br />Hati Senang!</p>
+                  </div>
+                  <img 
+                    src="https://magetankita.com/wp-content/uploads/2025/11/250824_klothok1-1024x576.jpg" 
+                    alt="Tampak Depan Klothok Lawu" 
+                    className="rounded-[2.5rem] shadow-lg hover:scale-[1.03] transition-transform duration-500 w-full object-cover aspect-video"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Harga Section - Image Based */}
+      <section id="harga" className="py-20 bg-amber-900 text-white relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <div className="mb-14">
+            <h2 className="text-4xl md:text-5xl font-black mb-4 uppercase tracking-tighter text-amber-400">Daftar Harga & Menu</h2>
+            <p className="text-amber-100 italic max-w-2xl mx-auto text-lg">"Sajian tradisional dengan harga yang jujur dan bersahabat. Silakan pilih menu favorit Anda!"</p>
+          </div>
+
+          <div className="flex justify-center mb-10">
+            <div className="w-full max-w-2xl bg-white p-2 rounded-[2.5rem] overflow-hidden shadow-2xl transition-all hover:shadow-amber-500/30 group relative">
+              <img 
+                src={menuImageUrl} 
+                alt="Daftar Harga Klothok Lawu Sarangan" 
+                className="w-full h-auto cursor-zoom-in rounded-[2rem]"
+                onClick={() => window.open(menuImageUrl, '_blank')}
+              />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-[2rem]">
+                <span className="bg-white text-amber-900 px-6 py-2 rounded-full font-bold flex items-center gap-2">
+                   <ChevronRight size={18} /> Perbesar Menu
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+             <div className="bg-amber-800/50 backdrop-blur-md px-8 py-4 rounded-full border border-amber-700 flex items-center justify-center gap-3">
+                <Instagram size={20} className="text-amber-400" />
+                <span className="font-bold text-sm">Follow: </span>
+                <a href="https://instagram.com/klothoklawusarangan" target="_blank" rel="noopener noreferrer" className="text-amber-400 font-black hover:underline">@klothoklawusarangan</a>
+             </div>
+             <a 
+               href={menuImageUrl} 
+               target="_blank" 
+               rel="noopener noreferrer"
+               className="bg-white/10 hover:bg-white/20 backdrop-blur-md px-8 py-4 rounded-full border border-white/20 flex items-center justify-center gap-3 transition-all font-bold text-sm"
+             >
+               <Download size={20} />
+               Simpan Gambar Menu
+             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section id="kontak" className="py-24 bg-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-black text-amber-900 mb-14 uppercase tracking-tighter">Lokasi & Navigasi</h2>
+          
+          <div className="grid lg:grid-cols-3 gap-10 items-start">
+            <div className="lg:col-span-2 rounded-[3rem] overflow-hidden shadow-2xl h-[480px] relative group border-8 border-orange-50">
+              <div className="absolute inset-0 bg-slate-100 flex flex-col items-center justify-center p-12 text-center overflow-hidden">
+                <MapPin size={80} className="text-amber-700 mb-6 animate-bounce" />
+                <h3 className="text-2xl font-black text-gray-800 mb-4 uppercase tracking-tight">Klothok Lawu Sarangan</h3>
+                <p className="text-gray-600 mb-10 max-w-md mx-auto font-bold italic">Buka navigasi langsung ke lokasi kami melalui Google Maps untuk panduan perjalanan terbaik.</p>
+                <a 
+                  href="https://maps.app.goo.gl/NzoKP5PBGQtUzDaK7" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-amber-800 hover:bg-amber-900 text-white px-14 py-5 rounded-full font-bold text-lg shadow-xl transition-all flex items-center gap-3 transform hover:scale-105 active:scale-95"
+                >
+                  <MapPin size={24} />
+                  PETUNJUK JALAN
+                </a>
+                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-orange-100 rounded-full blur-3xl opacity-50"></div>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-orange-50 p-10 rounded-[2.5rem] border border-orange-200 text-left shadow-lg">
+                <h4 className="font-black text-amber-900 uppercase text-[10px] tracking-[0.4em] mb-8 border-b border-amber-200 pb-3">Pintu Masuk Wisata</h4>
+                <div className="space-y-8">
+                  <div className="flex gap-5 items-start">
+                    <div className="bg-white p-3.5 rounded-2xl shadow-sm text-amber-700 border border-orange-100">
+                      <Phone size={24} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">WhatsApp Reservasi</p>
+                      <a href="https://wa.me/6285168690001" className="text-xl font-black text-gray-800 hover:text-amber-700 transition-colors tracking-tight">0851-6869-0001</a>
+                    </div>
+                  </div>
+                  <div className="flex gap-5 items-start">
+                    <div className="bg-white p-3.5 rounded-2xl shadow-sm text-amber-700 border border-orange-100">
+                      <Clock size={24} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Jam Operasional</p>
+                      <p className="text-xl font-black text-gray-800 uppercase tracking-tighter">09.00 - 21.00 WIB</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-5 items-start">
+                    <div className="bg-white p-3.5 rounded-2xl shadow-sm text-amber-700 border border-orange-100">
+                      <ShoppingBag size={24} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Pusat Oleh-oleh</p>
+                      <p className="text-xl font-black text-gray-800">Magetan Terlengkap</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <a 
+                href="https://wa.me/6285168690001" 
+                className="block w-full bg-green-600 hover:bg-green-700 text-white p-8 rounded-[2.5rem] font-black text-center text-xl shadow-2xl transition-all transform hover:-translate-y-1 active:scale-95 border-b-4 border-green-800 uppercase tracking-widest"
+              >
+                Booking Meja
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 bg-orange-50 border-t border-orange-100 px-4">
+        <div className="container mx-auto text-center">
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <div className="bg-amber-800 p-2.5 rounded-xl shadow-lg">
+              <Coffee className="text-white w-6 h-6" />
+            </div>
+            <span className="text-3xl font-black text-amber-900 tracking-tighter uppercase">Klothok Lawu</span>
+          </div>
+          <p className="text-gray-500 text-sm md:text-base max-w-lg mx-auto mb-12 font-bold italic leading-relaxed text-balance">
+            "Menghadirkan kehangatan masakan tradisional desa dengan panorama pegunungan terbaik di puncak Sarangan, Magetan."
+          </p>
+          <div className="flex justify-center gap-5 mb-8">
+            <a href="https://instagram.com/klothoklawusarangan" target="_blank" rel="noopener noreferrer" className="bg-white p-4 rounded-2xl shadow-md text-amber-800 hover:bg-amber-800 hover:text-white transition-all transform hover:rotate-6 border border-orange-100">
+              <Instagram size={24} />
+            </a>
+            <a href="https://wa.me/6285168690001" className="bg-white p-4 rounded-2xl shadow-md text-green-600 hover:bg-green-600 hover:text-white transition-all transform hover:-rotate-6 border border-orange-100">
+              <Phone size={24} />
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile Sticky CTA */}
+      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] z-50">
+        <a 
+          href="https://wa.me/6285168690001" 
+          className="flex items-center justify-center gap-3 bg-green-600 text-white p-5 rounded-full font-black shadow-2xl animate-bounce border-4 border-white/30 uppercase tracking-widest text-xs"
+        >
+          <Phone size={20} />
+          RESERVASI SEKARANG
+        </a>
+      </div>
+    </div>
+  );
+};
+
+export default App;
